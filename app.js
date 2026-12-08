@@ -86,13 +86,13 @@ function renderPicoBoard(x, reveal=false){
  board.hidden=false;
  $("#boardLesson").textContent=x.title.replace(/^P–R–O–M–P–T: /,"").toUpperCase();
  board.dataset.scene=String(scene);
- doodle.classList.toggle("walk-to-board",scene===2);
- doodle.classList.toggle("at-blackboard",scene===2);
- doodle.classList.toggle("turn-to-class",scene===3);
- doodle.classList.toggle("pico-celebrates",scene===4);
+ doodle.classList.toggle("walk-to-board",reveal&&scene===2);
+ doodle.classList.toggle("at-blackboard",reveal&&(scene===2||scene===3));
+ doodle.classList.toggle("turn-to-class",reveal&&scene===3);
+ doodle.classList.toggle("pico-celebrates",reveal&&scene===4);
  if(!reveal){visual.innerHTML="";return}
- let code=d.code||"",isJava=/\\b(static|public|private|record|class|String|int|List|enum)\\b/.test(code);
- if(!isJava)code="static int average(int total, int count) {\\n    return total / count;\\n}";
+ let code=d.code||"",isJava=/\b(static|public|private|record|class|String|int|List|enum)\b/.test(code);
+ if(!isJava)code="static int average(int total, int count) {\n    return total / count;\n}";
  const clue=picoJavaSay(x,d);
  if(scene===2){
    visual.innerHTML='<div class="chalk-writing"><small>PICO WRITES · JAVA EXAMPLE</small><pre><code>'+escapeHTML(code)+'</code></pre><div class="chalk-note">'+escapeHTML(clipWords(clue,21))+'</div><svg class="chalk-mark" viewBox="0 0 420 24" aria-hidden="true"><path d="M8 14 Q110 4 210 13 T410 11"/></svg></div>';
