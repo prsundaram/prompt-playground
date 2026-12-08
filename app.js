@@ -12,13 +12,13 @@ function narration(){
   "Pico, I need this: "+weak+" Can you help me get an answer I can use?",
   "Wait—what did you have to guess from that request?",
   "How do we repair this exact prompt? Give me three possible fixes.",
-  "I’d choose this version: "+clipWords(strong,22)+". Does it solve my original task?",
+  "I’d choose this version: "+clipWords(strong.replace(/[.!?]+$/,""),22)+". Does it solve my original task?",
   "My turn: "+clipWords(x.exercise,20)
  ];
  const ai=[
   "I can help. First, what would a useful answer need to include for your task?",
   "This lesson is "+concept+". "+clipWords(x.definition,17)+" In Maya’s ask, "+clipWords(x.why,18),
-  "Look at the options. Pick the fix that applies "+concept+" to Maya’s exact request.",
+  "Look at the options. Pick the fix that solves the gap Pico just pointed out in Maya’s exact request.",
   "Yes, same task—clearer instructions. "+clipWords(x.why,18)+" One thing to watch: "+clipWords(x.tradeoff,12),
   "Nice. Use the same idea: "+concept+". Try your own wording, then check whether it fixes the missing clue."
  ];
