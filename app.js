@@ -33,7 +33,7 @@ function narration(){
  ];
  const ai=[
   "I can help. First, what would a useful answer need to include for your task?",
-  "Think of "+concept+" this way: "+clipWords(picoPlain(x),25)+" For Maya, "+clipWords(x.why,14),
+  "This lesson is about "+concept.charAt(0).toLowerCase()+concept.slice(1)+". Put simply: "+clipWords(picoPlain(x),22)+" In Maya’s request, "+clipWords(x.why.charAt(0).toLowerCase()+x.why.slice(1),13),
   "Look at the options. Pick the fix that solves the gap Pico just pointed out in Maya’s exact request.",
   "Yes, same task—clearer instructions. "+clipWords(x.why,18)+" One thing to watch: "+clipWords(x.tradeoff,12),
   "Nice. Use the same idea: "+concept+". Try your own wording, then check whether it fixes the missing clue."
