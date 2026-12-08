@@ -150,3 +150,44 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px max(20px
  .stage .pico-overlay .sketch-arrow{width:17px;flex-basis:17px}
 }
 @media(prefers-reduced-motion:reduce){.stage .pico-overlay .sketch-arrow path{animation:none;stroke-dashoffset:0}}
+
+/* Pico’s marker drawings run automatically inside the video, with no drawing controls. */
+.stage .pico-overlay{position:absolute;right:2%;top:13%;width:37%;max-height:80%;overflow:hidden;z-index:4;margin:0;padding:5px 7px;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;transform:none}
+.stage .pico-overlay:before{display:none}
+.ink-label{display:flex;align-items:center;gap:7px;margin:0 0 3px;color:#a74d2b;text-shadow:0 1px #fff7e8;font:500 .62rem var(--mono);letter-spacing:.08em}
+.ink-label span{font-weight:700}
+.ink-label small{font-size:.58rem;letter-spacing:.04em;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ink-diagram{display:block;width:100%;height:auto;overflow:visible}
+.ink-outline{fill:rgba(255,250,238,.88);stroke:#bb633c;stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ink-draw .8s ease-out forwards;animation-delay:var(--d);vector-effect:non-scaling-stroke}
+.ink-title{font:700 14px var(--sans);fill:#3d302a;opacity:0;animation:ink-write .28s ease-out forwards;animation-delay:calc(var(--d) + .48s)}
+.ink-caption{font:500 9px var(--sans);fill:#69574a;opacity:0;animation:ink-write .28s ease-out forwards;animation-delay:calc(var(--d) + .58s)}
+.ink-link{fill:none;stroke:#d4723f;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ink-draw .48s ease-out forwards;animation-delay:var(--d);vector-effect:non-scaling-stroke}
+@keyframes ink-draw{to{stroke-dashoffset:0}}
+@keyframes ink-write{to{opacity:1}}
+.ink-voice-caption,.ink-java p,.ink-prompt p,.ink-takeaway p{margin:3px 0 0;padding:5px 8px;background:rgba(255,250,239,.88);border-left:2px solid #cf7142;border-radius:3px 9px 8px 7px;color:#44362d;font-size:.71rem;line-height:1.35}
+.ink-java,.ink-prompt,.ink-takeaway{padding:8px 10px;background:rgba(255,250,239,.92);border:1px solid #cc8055;border-radius:11px 8px 13px 9px;box-shadow:2px 3px 0 rgba(131,83,53,.22);animation:ink-write .32s ease-out both}
+.ink-java small,.ink-prompt small,.ink-takeaway small{font:500 .56rem var(--mono);letter-spacing:.07em;color:#9f4f2f}
+.ink-java pre{margin:5px 0 0;padding:7px;background:#29272c;color:#fff0d6;border-radius:7px;font:.65rem/1.35 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:110px;overflow:auto}
+.ink-java p,.ink-prompt p,.ink-takeaway p{font-size:.7rem;margin-top:6px}
+.ink-prompt{position:relative}.ink-prompt p{line-height:1.45}.ink-underline{display:block;width:75%;height:7px;margin:2px 0 0 5px;border-bottom:2px solid #df7a42;border-radius:50%;transform:rotate(-1deg);animation:ink-draw .6s ease-out both}
+.ink-check{position:absolute;right:12px;bottom:4px;color:#3f8d6d;font-size:1.35rem;opacity:0;animation:ink-write .3s ease-out .5s forwards}
+.ink-takeaway{position:relative}.ink-takeaway p{padding-right:26px}
+@media(max-width:620px){
+ .stage .pico-overlay{right:3%;top:5%;width:54%;max-height:48%;padding:3px 5px}
+ .ink-label{font-size:.51rem;gap:4px;margin-bottom:1px}
+ .ink-label small{font-size:.47rem}
+ .ink-title{font-size:15px}
+ .ink-caption{font-size:10px}
+ .ink-voice-caption,.ink-java p,.ink-prompt p,.ink-takeaway p{font-size:.65rem;line-height:1.3;padding:4px 6px}
+ .ink-java,.ink-prompt,.ink-takeaway{padding:6px 7px}
+ .ink-java pre{font-size:.56rem;padding:6px;max-height:88px}
+ .ink-java small,.ink-prompt small,.ink-takeaway small{font-size:.5rem}
+}
+@media(max-width:390px){
+ .stage .pico-overlay{right:3%;top:4%;width:57%;max-height:48%}
+ .ink-voice-caption{font-size:.58rem}
+ .ink-java p,.ink-prompt p,.ink-takeaway p{font-size:.6rem}
+ .ink-java pre{font-size:.51rem;max-height:72px}
+ .ink-label small{max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(prefers-reduced-motion:reduce){.ink-outline,.ink-title,.ink-caption,.ink-link,.ink-java,.ink-prompt,.ink-takeaway,.ink-underline,.ink-check{animation:none;stroke-dashoffset:0;opacity:1}}
