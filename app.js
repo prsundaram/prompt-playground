@@ -66,7 +66,8 @@ function picoLesson(x){
 }
 function picoJavaSay(x,d){
  const c=d.code||"",t=x.title.toLowerCase();
- if(/discount/i.test(c))return "This Java method subtracts a discount. If price is 100 and percent is 20, the result is 80. Pico can explain the line, but a test runner must verify it.";\n if(/average|count\)/i.test(c))return "This Java method divides by count. If count is zero, Java throws an ArithmeticException. Pico can suggest a test, but a real test must check the fix.";
+ if(/discount/i.test(c))return "This Java method subtracts a discount. If price is 100 and percent is 20, the result is 80. Pico can explain the line, but a test runner must verify it.";
+ if(/average|count\)/i.test(c))return "This Java method divides by count. If count is zero, Java throws an ArithmeticException. Pico can suggest a test, but a real test must check the fix.";
  if(/trim\(\)/i.test(c))return "This Java line calls trim on a name. If name is null, the program can crash. A code review can spot the risk; a test can check the fix.";
  if(/xs\.get\(0\)/i.test(c))return "This Java line asks for the first list item. If the list is empty, there is no first item and Java throws an exception. Ask for an empty-list test.";
  if(t.includes("output")||t.includes("json")||t.includes("schema"))return "For this Java task, Pico can return named fields such as bug, reason, and fix. The app should parse the JSON and check each field before using it.";
