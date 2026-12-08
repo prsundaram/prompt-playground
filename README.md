@@ -21,6 +21,6 @@ Open `index.html` in a browser. There are no build tools or dependencies.
 - Three guided mini challenges with hints and feedback
 - Responsive layouts, keyboard focus states, semantic labels, and reduced-motion support
 
-## Deploy
+## Publish with GitHub Pages
 
-Every push to `main` runs the GitHub Actions workflow in `.github/workflows/deploy.yml` and publishes the site with GitHub Pages. The first deployment may require enabling **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository.
+In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**. Select the `main` branch and `/(root)`, then save. GitHub Pages will publish the site from the root of the main branch.
