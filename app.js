@@ -81,20 +81,22 @@ function picoJavaSay(x,d){
  return "Here is a small Java case. Pico can explain the code and suggest what to test, but a compiler or test runner must verify the result.";
 }
 function renderPicoBoard(x){
- const d=picoLesson(x),board=$("#picoBoard"),visual=$("#boardVisual");
+ const d=picoLesson(x),board=$("#picoBoard"),visual=$("#boardVisual"),doodle=$("#doodle");
  if(!board||!visual)return;
- board.hidden=scene===0;
+ board.hidden=false;
  $("#boardLesson").textContent=x.title.replace(/^P–R–O–M–P–T: /,"").toUpperCase();
  board.dataset.scene=String(scene);
+ doodle.classList.toggle("walk-to-board",scene===2);
+ doodle.classList.toggle("at-blackboard",scene===2);
+ doodle.classList.toggle("turn-to-class",scene===3);
+ doodle.classList.toggle("pico-celebrates",scene===4);
  let code=d.code||"",isJava=/\b(static|public|private|record|class|String|int|List|enum)\b/.test(code);
  if(!isJava)code="static int average(int total, int count) {\\n    return total / count;\\n}";
  const clue=picoJavaSay(x,d);
- if(scene===1){
-   visual.innerHTML='<div class="ink-writing"><small>PICO WRITES THE JAVA CASE</small><pre><code>'+escapeHTML(code)+'</code></pre><svg class="ink-write-line" viewBox="0 0 420 18" aria-hidden="true"><path d="M10 9 Q110 1 210 10 T410 8"/></svg><span class="pico-marker" aria-hidden="true">✎</span></div>';
- }else if(scene===2){
-   visual.innerHTML='<div class="ink-writing ink-explains"><small>JAVA · LOOK AT THIS LINE</small><pre><code>'+escapeHTML(code)+'</code></pre><svg class="ink-circle" viewBox="0 0 420 118" aria-hidden="true"><path d="M36 77 Q150 57 305 72 Q380 78 388 93 Q375 108 212 103 Q75 107 36 92 Q25 84 36 77Z"/></svg><span class="ink-callout">'+escapeHTML(clipWords(clue,21))+'</span><span class="pico-marker" aria-hidden="true">✎</span></div>';
+ if(scene===2){
+   visual.innerHTML='<div class="ink-writing ink-explains"><small>PICO · JAVA CASE</small><pre><code>'+escapeHTML(code)+'</code></pre><svg class="ink-circle" viewBox="0 0 420 118" aria-hidden="true"><path d="M36 77 Q150 57 305 72 Q380 78 388 93 Q375 108 212 103 Q75 107 36 92 Q25 84 36 77Z"/></svg><span class="ink-callout">'+escapeHTML(clipWords(clue,21))+'</span><span class="pico-marker" aria-hidden="true">✎</span></div>';
  }else if(scene===3){
-   visual.innerHTML='<div class="ink-prompt ink-writing"><small>PICO SAYS · ASK FOR THIS</small><p>'+escapeHTML(clipWords(d.prompt,27))+'</p><svg class="ink-underline" viewBox="0 0 420 18" aria-hidden="true"><path d="M8 9 Q102 2 211 10 T410 8"/></svg><span class="pico-marker" aria-hidden="true">✎</span></div><p class="ink-voice-caption">Suggestion first. A real Java test checks it.</p>';
+   visual.innerHTML='<div class="ink-prompt ink-writing"><small>PICO · PROMPT FOR THIS CODE</small><p>'+escapeHTML(clipWords(d.prompt,27))+'</p><svg class="ink-underline" viewBox="0 0 420 18" aria-hidden="true"><path d="M8 9 Q102 2 211 10 T410 8"/></svg><span class="pico-marker" aria-hidden="true">✎</span></div><p class="ink-voice-caption">Suggestion first. A real Java test checks it.</p>';
  }else if(scene===4){
    visual.innerHTML='<div class="ink-takeaway ink-writing"><small>YOUR TURN · TRY A JAVA CASE</small><p>'+escapeHTML(clipWords(x.exercise,21))+'</p><span class="ink-check" aria-hidden="true">✓</span></div>';
  }else visual.innerHTML="";
