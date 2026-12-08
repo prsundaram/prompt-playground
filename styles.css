@@ -230,3 +230,29 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px max(20px
  .ink-callout{font-size:.54rem}
 }
 @media(prefers-reduced-motion:reduce){.ink-writing,.ink-writing code,.pico-marker,.ink-circle path,.ink-prompt,.ink-prompt p,.ink-underline path{animation:none;clip-path:none;stroke-dashoffset:0;opacity:1}}
+
+/* Make the writing feel like Pico is marking the live video, not presenting a slide. */
+.stage .pico-overlay{width:46%;right:3%;top:11%;padding:4px 3px}
+.ink-writing{padding:6px 5px 3px;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none}
+.ink-writing:after{display:none}
+.ink-writing>small{font-size:.62rem;color:#9e4627;text-shadow:0 1px #fff8ed}
+.ink-writing pre{background:transparent;border-radius:0;padding:5px 3px;color:#392e29;text-shadow:0 1px #fff8ed;font-size:.75rem;line-height:1.5}
+.ink-writing code{animation-duration:1.8s}
+.ink-write-line{display:block;width:100%;height:14px;overflow:visible}
+.ink-write-line path{fill:none;stroke:#db7040;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ink-circle-draw .95s ease-out 1.55s forwards}
+.pico-marker{right:0;top:24%;font-size:1.55rem;animation:marker-writing 2.2s cubic-bezier(.45,0,.3,1) .15s both}
+@keyframes marker-writing{0%{transform:translate(0,0) rotate(-35deg)}25%{transform:translate(-42px,18px) rotate(-22deg)}60%{transform:translate(-98px,44px) rotate(-34deg)}100%{transform:translate(-152px,61px) rotate(-26deg)}}
+.ink-circle path{animation-delay:1.45s;animation-duration:1.15s}
+.ink-callout{font-size:.69rem;background:rgba(255,227,187,.76);box-shadow:1px 2px 0 rgba(137,82,47,.16)}
+@media(max-width:620px){
+ .stage .pico-overlay{width:56%;right:3%;top:5%}
+ .ink-writing>small{font-size:.52rem}
+ .ink-writing pre{font-size:.61rem;line-height:1.4}
+ .pico-marker{font-size:1.35rem}
+ .ink-callout{font-size:.58rem}
+}
+@media(max-width:390px){
+ .stage .pico-overlay{width:59%;right:2%;top:4%}
+ .ink-writing>small{font-size:.47rem}
+ .ink-writing pre{font-size:.54rem}
+}
