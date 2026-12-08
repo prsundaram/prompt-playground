@@ -1,5 +1,5 @@
 /* Classroom scene: a real framed blackboard that stays empty until Pico starts teaching. */
-.stage .lesson-board{position:absolute;right:2.5%;top:4%;width:44%;height:42%;z-index:1;margin:0;padding:0;overflow:visible}
+.stage .lesson-board{position:absolute;left:auto;right:2.5%;top:4%;width:44%;height:42%;z-index:1;margin:0;padding:0;overflow:visible}
 .chalk-frame{position:relative;height:100%;padding:10px 13px 18px;border:8px solid #9a6745;border-radius:8px;background:#23443a;color:#fff4d6;box-shadow:0 5px 0 #744a32,inset 0 0 0 2px #62816b,inset 0 0 22px #152e28}
 .chalk-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#e9dcae;font:9px var(--mono);letter-spacing:.1em}
 .chalk-heading small{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c1d1b7;font:8px var(--mono)}
@@ -30,7 +30,7 @@
 .doodle.pico-celebrates .pico-left-arm{animation:pico-cheer .35s ease-in-out infinite alternate;transform-origin:402px 232px}
 @keyframes pico-cheer{to{transform:rotate(-16deg)}}
 @media(max-width:640px){
- .stage .lesson-board{right:2%;top:3%;width:45%;height:41%}
+ .stage .lesson-board{left:auto;right:2%;top:3%;width:45%;height:41%}
  .chalk-frame{border-width:6px;padding:7px 8px 14px}
  .chalk-heading{font-size:7px}.chalk-heading small{font-size:6px}
  .chalk-writing{margin-top:5px}
