@@ -4,23 +4,36 @@ const $=s=>document.querySelector(s);let n=0,scene=0,voiceOn=true,captionsOn=tru
 const seasons=[{id:"first-contact",name:"The AI Isn’t a Mind Reader",tag:"MEET THE MACHINE",paths:["foundations","structure"],hook:"What can a language model actually know?"},{id:"prompt-repair",name:"The Prompt Repair Shop",tag:"ASK IT BETTER",paths:["framework","writing"],hook:"Six ingredients. One clearer request."},{id:"trick-lab",name:"The Trick Lab",tag:"EXPERIMENT",paths:["techniques","examples","output"],hook:"Which move fixes the real cause?"},{id:"daily-life",name:"Make AI Useful",tag:"REAL LIFE",paths:["patterns","multimodal"],hook:"Turn everyday tasks into tiny wins."},{id:"trust-files",name:"Trust Issues",tag:"CHECK THE FACTS",paths:["grounding","evaluation","safety","parameters"],hook:"Can you tell a confident guess from evidence?"},{id:"workflow-heist",name:"The Workflow Heist",tag:"TOOLS & CHAINS",paths:["reasoning","tools"],hook:"Can a sequence of small steps crack the case?"},{id:"pro-room",name:"From Prompt to Production",tag:"LEVEL UP",paths:["advanced","reference"],hook:"Take a working idea all the way to a tested system."}];const seasonFor=id=>seasons.find(s=>s.paths.includes(id));const pName=id=>seasonFor(id)?.name||id,l=()=>lessons[n],scenes=["THE HOOK","THE MESSY ASK","YOUR CHOICE","THE AHA","YOUR TURN"];
 const clean=s=>String(s||"").replace(/^["“]|["”]$/g,"");
 function stop(){clearTimeout(timer);timer=null;if("speechSynthesis"in window)window.speechSynthesis.cancel();$("#doodle").classList.remove("human-talking","ai-talking");$("#dialogue").classList.remove("maya-current","pico-current");playing=false;$("#play").textContent="▶";$("#status").textContent="Paused"}
-function speak(text){if(!playing)return;if(!voiceOn||!("speechSynthesis"in window)){advanceLater();return}speechSynthesis.cancel();const turns=text.split("|||");let i=0;const voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const named=pattern=>voices.find(v=>pattern.test(v.name));const maya=named(/samantha|karen|victoria|ava|zira|aria|jenny|tessa|serena|moira|female/i)||voices.find(v=>/^en-IN/i.test(v.lang))||voices[0];const pico=named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i)&&named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i)!==maya?named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i):voices.find(v=>v!==maya);const say=()=>{if(!playing)return;if(i>=turns.length){$("#doodle").classList.remove("human-talking","ai-talking");$("#dialogue").classList.remove("maya-current","pico-current");advanceLater();return}const human=i===0;i++;$("#doodle").classList.toggle("human-talking",human);$("#doodle").classList.toggle("ai-talking",!human);$("#dialogue").classList.toggle("maya-current",human);$("#dialogue").classList.toggle("pico-current",!human);if(!human&&(scene===2||scene===3||scene===4))renderPicoBoard(l(),true);const u=new SpeechSynthesisUtterance(turns[i-1]);u.voice=human?maya:(pico||maya);u.pitch=human?1.12:.94;u.rate=human?1.02:.98;u.volume=1;u.onend=say;u.onerror=say;speechSynthesis.speak(u)};say()}
+function speak(text){if(!playing)return;if(!voiceOn||!("speechSynthesis"in window)){advanceLater();return}speechSynthesis.cancel();const turns=text.split("|||");let i=0;const voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const named=pattern=>voices.find(v=>pattern.test(v.name));const maya=named(/samantha|karen|victoria|ava|zira|aria|jenny|tessa|serena|moira|female/i)||voices.find(v=>/^en-IN/i.test(v.lang))||voices[0];const pico=named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i)&&named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i)!==maya?named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i):voices.find(v=>v!==maya);const say=()=>{if(!playing)return;if(i>=turns.length){$("#doodle").classList.remove("human-talking","ai-talking");$("#dialogue").classList.remove("maya-current","pico-current");advanceLater();return}const human=i===0;i++;$("#doodle").classList.toggle("human-talking",human);$("#doodle").classList.toggle("ai-talking",!human);$("#dialogue").classList.toggle("maya-current",human);$("#dialogue").classList.toggle("pico-current",!human);if(!human&&scene>=1)renderPicoBoard(l(),true);const u=new SpeechSynthesisUtterance(turns[i-1]);u.voice=human?maya:(pico||maya);u.pitch=human?1.12:.94;u.rate=human?1.02:.98;u.volume=1;u.onend=say;u.onerror=say;speechSynthesis.speak(u)};say()}
 function clipWords(text,max=14){const w=String(text||"").trim().split(/\\s+/);return w.length>max?w.slice(0,max).join(" ")+"…":w.join(" ")}
 function picoPlain(x){
- const d=picoLesson(x),title=x.title.toLowerCase();
- if(/code|debug|review|test|compiler|java|programming/i.test(title))return d.say;
- if(/P–R–O–M–P–T: purpose/i.test(x.title))return "Tell Pico the job, who it is for, and how you will know the answer helped.";
- if(/P–R–O–M–P–T: role|role or persona/i.test(x.title))return "A role is a point of view, like asking for a careful editor. It helps Pico focus; it does not make Pico an expert.";
- if(/P–R–O–M–P–T: output|output contract|json|schema/i.test(x.title))return "Tell Pico what shape the answer should take, like a short list or a table, so you can use it.";
- if(/P–R–O–M–P–T: markers|delimiter|untrusted|injection/i.test(x.title))return "Put the material Pico should inspect inside a clearly labeled box. That helps separate the task from the text being checked.";
- if(/P–R–O–M–P–T: parameters|constraint|scope|assumption|fallback/i.test(x.title))return "Set the important limits, and tell Pico what to say when the information is missing.";
- if(/P–R–O–M–P–M–P–T: tone|P–R–O–M–P–T: tone/i.test(x.title))return "Tone is how the answer sounds. Friendly wording can help, but it does not make a claim more true.";
- let say=d.say;
- say=say.replace(/Java 17/gi,"the agreed rules").replace(/Java API (?:page|docs?)/gi,"current reference");
- say=say.replace(/careful code reviewer/gi,"careful reviewer").replace(/Java code/gi,"example").replace(/Java method/gi,"example").replace(/Java task/gi,"task");
- say=say.replace(/\bJava\b/gi,"this example").replace(/\bcode\b/gi,"example").replace(/JUnit 5?/gi,"a real check").replace(/method signature/gi,"task boundaries").replace(/\bmethod\b/gi,"task");
- if(/Java 17|API docs|JUnit|NullPointerException/i.test(say))return x.why;
- return say;
+ const title=x.title.toLowerCase(),definition=clean(x.definition||x.why);
+ if(/P–R–O–M–P–T: purpose/i.test(x.title))return "say what job you need done, who the answer is for, and what a useful result looks like.";
+ if(/P–R–O–M–P–T: role/i.test(x.title))return "choose a helpful point of view and describe the actions you want. A role can guide attention; it cannot give the AI new facts or real credentials.";
+ if(/P–R–O–M–P–T: output/i.test(x.title))return "tell the AI what shape the answer should have, so a person or program can use it.";
+ if(/P–R–O–M–P–T: markers/i.test(x.title))return "label where your instructions stop and the material to inspect begins. A label helps organize text; it does not make unsafe text safe.";
+ if(/P–R–O–M–P–T: parameters/i.test(x.title))return "set the important boundaries and say what to do when information is missing.";
+ if(/P–R–O–M–P–T: tone/i.test(x.title))return "choose how the answer should sound for its reader. Tone changes the voice, not whether a claim is true.";
+ if(/what prompt engineering|vague goal to precise|specificity, ambiguity/i.test(title))return "give the AI a clear job and enough useful clues, then check whether the result actually helps.";
+ if(/context engineering|context window|token limit|truncation|long context/i.test(title))return "the AI has a limited desk. Put the most useful instructions and source pages on it; anything left off the desk cannot help with the answer.";
+ if(/how language models|generate text|next.token/i.test(title))return "a language model builds a likely reply one piece at a time. A fluent reply is not the same as a checked fact.";
+ if(/training, inference|fine.tuning|prompt tuning|soft prompts/i.test(title))return "a prompt gives today's directions, retrieval looks up today's facts, and fine-tuning changes patterns learned from examples. They solve different problems.";
+ if(/capability, uncertainty|model.dependent|portability/i.test(title))return "different models and settings can answer differently. Try realistic examples and check evidence instead of trusting one success.";
+ if(/message roles|instruction priority|conversation assembly|task, context|ordering and grouping/i.test(title))return "like a classroom worksheet, keep the teacher's rules, the learner's question, and the source text in clearly labeled places.";
+ if(/delimiter|tags|quotation|code fences|templates|variables/i.test(title))return "put clear labels around the material you want the AI to inspect, so it is easier to tell instructions from examples or source text.";
+ if(/zero.shot|one.shot|few.shot|example|demonstration/i.test(title))return "a worked example can show the pattern you expect. Try a different example afterward to see if the pattern really transfers.";
+ if(/chain|decomposition|planning|iteration|self.critique|self.evaluation/i.test(title))return "split a big job into small steps, check important handoffs, and fix the step where the result went wrong.";
+ if(/output contract|json|schema|parse, repair|structured.output/i.test(title))return "like using a form with named boxes: define what belongs in each box, then check the returned answer before using it.";
+ if(/grounded|retrieval|rag|source quality|attribution|multi.document/i.test(title))return "find the right page first, answer from what it says, and point to the part that supports the answer.";
+ if(/tutoring|quiz|feedback|explanation/i.test(title))return "ask what the learner knows, explain one small step, then check understanding before moving on.";
+ if(/code|debug|review|compiler|java|programming/i.test(title))return picoLesson(x).say;
+ if(/temperature|top.p|output tokens|stop, seed|api parameters/i.test(title))return "these are control knobs for how a model responds. They can change the answer's shape or variety, but they cannot add missing information.";
+ if(/test sets|evaluation|rubric|a\/b test|regression|lifecycle/i.test(title))return "one good answer is one homework question. Check a set of ordinary, tricky, and missing-information cases using the same scoring guide.";
+ if(/privacy|safety|reliability|fallback|high.impact/i.test(title))return "share only what the task needs, check important claims, and ask a person to review risky decisions or actions.";
+ if(/tool|agent|prompt injection|permissions|handoff/i.test(title))return "a tool is like a calculator: give it a clear permitted job, inspect what it returns, and never treat its answer as a new rule.";
+ if(/images|charts|screenshots|audio|video|multimodal/i.test(title))return "point to the part of the picture, chart, or recording you need inspected, and ask the AI to separate what it can see from what it is guessing.";
+ if(/research|compare|synthesize|brainstorm|prioritize|decide/i.test(title))return "choose what matters before asking for a recommendation. Show the evidence, compare by those criteria, and mark what is still unknown.";
+ return definition;
 }
 function picoTip(x){
  const tip=picoLesson(x).tip||"Check whether the answer meets the task.";
@@ -29,25 +42,53 @@ function picoTip(x){
  return tip;
 }
 function narration(){
- let x=l(),concept=x.title.replace(/^P–R–O–M–P–T: /,""),weak=clean(x.weak),strong=clean(x.strong);
- const human=[
-  "Pico, I need this: "+weak+" Can you help me get an answer I can use?",
-  "Wait—what did you have to guess from that request?",
-  "How do we repair this exact prompt? Give me three possible fixes.",
-  "I’d choose this version: "+clipWords(strong.replace(/[.!?]+$/,""),22)+". Does it solve my original task?",
-  "My turn: "+clipWords(x.exercise,20)
+ const x=l(),concept=x.title.replace(/^P–R–O–M–P–T: /,""),weak=clipWords(clean(x.weak),25),strong=clipWords(clean(x.strong),26);
+ const why=clipWords(clean(x.why),28),deep=clean(x.depth||x.why);
+ const learner=[
+  `Pico, I tried this: “${weak}” I’m learning ${concept.toLowerCase()}. Can you help me understand why this prompt needs work?`,
+  `Okay, but what does ${concept.toLowerCase()} mean in everyday words?`,
+  `I think I see it. Looking at my first prompt, which change would actually fix the problem?`,
+  `I would use this: “${strong}” Did I improve it for the right reason?`,
+  `Let me try the idea on my own. Can you check whether I really understood it?`
  ];
- const ai=[
-  "I can help. First, what would a useful answer need to include for your task?",
-  "Key idea: "+clipWords(picoPlain(x),24)+" Now apply that to Maya’s exact ask—what clue is still missing?",
-  "Look at the options. Pick the fix that solves the gap Pico just pointed out in Maya’s exact request.",
-  "Exactly. You kept the same goal and added a useful clue. Remember: "+clipWords(picoTip(x),16),
-  "Nice. Use the same idea: "+concept+". Try your own wording, then check whether it fixes the missing clue."
+ const teacher=[
+  `Absolutely, Maya. We’ll use your own example. By the end, you’ll be able to spot ${concept.toLowerCase()} yourself.`,
+  `In simple words: ${picoPlain(x)} Here, the important clue is this: ${why}`,
+  `Let’s test your understanding. The weak prompt is on the board. Choose the change that fixes this exact issue, then tell me why.`,
+  `Yes, that is a better fit. Here is the deeper idea: ${deep} Notice how the improved prompt keeps Maya’s goal, but makes the missing clue clear.`,
+  `Your challenge is: ${clean(x.exercise)} Try it in your own words. Then check: does it use ${concept.toLowerCase()} and solve the task without guessing?`
  ];
- return human[scene]+"|||"+ai[scene];
+ return learner[scene]+"|||"+teacher[scene];
 }
+
 function advanceLater(){if(!playing)return;if(scene===2){$("#status").textContent="Pick an answer to continue";$("#play").textContent="Ⅱ";return}timer=setTimeout(()=>scene<4?show(scene+1):stop(),scene===1?3000:scene===3?2300:1600)}
-function show(i){scene=Math.max(0,Math.min(4,i));let x=l();$("#stageName").textContent=scenes[scene]+" · "+(scene+1)+"/5";$("#kicker").textContent=scenes[scene];$("#title").textContent=scene===0?x.title.replace(/^P–R–O–M–P–T: /,""):["","What did the AI have to guess?","You’re the prompt coach now!","One small change. A better aim.","Make it yours."][scene];$("#text").textContent=[x.why,"Pico’s simple version: "+picoPlain(x),"Pick the response that fixes "+x.title.replace(/^P–R–O–M–P–T: /,"").toLowerCase()+".",x.why+" "+x.tradeoff,"Try the challenge; any thoughtful first draft counts."][scene];$("#example").textContent=scene===1?"“"+clean(x.weak)+"”":scene===3?"A clearer try: “"+clean(x.strong)+"”":scene===0?"Mini mission · "+pName(x.path):"";$("#human").textContent=["I need help!","“"+clean(x.weak).slice(0,36)+"…”","Which fix?","Ohhh!","My turn ✍️"][scene];$("#robot").textContent=scene===1?"I had to guess 🤔":scene===3?"Now I know the goal ✨":"Let’s work it out";$("#doodle").className="doodle mood-"+["action","oops","think","aha","action"][scene];$("#choices").hidden=scene!==2;$("#practice").hidden=scene!==4;$("#status").textContent=playing?"Playing · "+(scene+1)+" of 5":"Scene "+(scene+1)+" of 5";[...$("#ticks").children].forEach((e,j)=>e.className=j<scene?"done":j===scene?"active":"");if($("#picoBoard"))renderPicoBoard(x);if(scene===2)choices();if(scene===4){$("#exerciseLabel").textContent="Your turn · "+x.exercise;$("#answer").value="";$("#practiceFeedback").textContent=""}let said=narration();$("#human").textContent=said.split("|||")[0];$("#robot").textContent=said.split("|||")[1];$("#caption").textContent=captionsOn?said.replace("|||"," · AI replies: "):"Captions are off";if(playing)speak(said)}
+function show(i){
+ scene=Math.max(0,Math.min(4,i));const x=l(),concept=x.title.replace(/^P–R–O–M–P–T: /,"");
+ const headings=["Start with Maya’s problem","Pico makes it simple","Find the missing clue","Learn why the fix works","Your turn to try"];
+ $("#stageName").textContent=scenes[scene]+" · "+(scene+1)+"/5";
+ $("#kicker").textContent=scenes[scene];
+ $("#title").textContent=scene===0?concept:headings[scene];
+ $("#text").textContent=[
+  "Maya brings a real prompt problem. Pico will teach the idea behind it, not just hand over a rewrite.",
+  "Pico’s plain-language explanation: "+picoPlain(x),
+  "Choose the fix that addresses the cause in Maya’s example. Then explain your choice.",
+  clean(x.depth||x.why)+"\n\nWhy this rewrite helps: "+clean(x.why)+"\n\nWatch for the trade-off: "+clean(x.tradeoff||""),
+  "Try the concept on a new task. A useful answer should meet the goal, respect the limits, and make uncertainty clear."
+ ][scene];
+ $("#example").textContent=scene===1?"Maya’s first prompt: “"+clean(x.weak)+"”":scene===3?"Maya’s improved prompt: “"+clean(x.strong)+"”":scene===0?"Mini mission · "+pName(x.path):"";
+ $("#doodle").className="doodle mood-"+["action","oops","think","aha","action"][scene];
+ $("#choices").hidden=scene!==2;$("#practice").hidden=scene!==4;
+ $("#status").textContent=playing?"Playing · "+(scene+1)+" of 5":"Scene "+(scene+1)+" of 5";
+ [...$("#ticks").children].forEach((e,j)=>e.className=j<scene?"done":j===scene?"active":"");
+ if($("#picoBoard"))renderPicoBoard(x);
+ if(scene===2)choices();
+ if(scene===4){$("#exerciseLabel").textContent="Your turn · "+x.exercise;$("#answer").value="";$("#practiceFeedback").textContent=""}
+ const said=narration(),turns=said.split("|||");
+ $("#human").textContent=turns[0];$("#robot").textContent=turns[1];
+ $("#caption").textContent=captionsOn?turns[0]+" · Pico teaches: "+turns[1]:"Captions are off";
+ if(playing)speak(said);
+}
+
 function escapeHTML(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function choiceDilemmas(x){const t=x.title.toLowerCase();if(t.includes("purpose"))return["Add a fancy expert role and leave the task open.","Specify a tone, but still leave the audience and outcome unstated."];if(t.includes("role"))return["Give the AI a grand title and trust it as an authority.","Ask for a viewpoint without saying what behavior should change."];if(t.includes("output"))return["Ask for more detail without saying how to organize it.","Force a rigid format that has no way to represent unknown facts."];if(t.includes("markers"))return["Use delimiters, then assume they make hostile text safe.","Paste the source without showing where it begins or ends."];if(t.includes("parameters"))return["Set competing limits without saying which one matters most.","Leave the missing-information fallback for the model to guess."];if(t.includes("tone"))return["Say only “professional” and leave the style open to interpretation.","Change the voice even though the task needs evidence, not style."];if(t.includes("zero-shot"))return["Add a pile of examples before checking whether a clear instruction works.","Skip testing because a zero-shot answer looks plausible."];if(t.includes("one-shot")||t.includes("single-shot"))return["Use one example as proof the prompt works for every category.","Add several examples when one format convention is the only ambiguity."];if(t.includes("few-shot"))return["Use many examples from one common case and assume broad coverage.","Evaluate only on the same examples shown in the prompt."];if(t.includes("prompt chaining")||t.includes("chain prompting"))return["Pass every output to the next step without checking the handoff.","Split one bounded task into extra stages that add no evidence."];if(t.includes("chain-of-thought")||t.includes("versus chain"))return["Treat a visible reasoning request and a multi-step prompt pipeline as the same thing.","Assume longer reasoning text proves the final answer is correct."];if(t.includes("self-critique")||t.includes("verification"))return["Ask the model to approve its own answer and treat that as independent proof.","Skip external evidence because the explanation sounds confident."];if(t.includes("multi-agent"))return["Give every agent the same job and count agreement as proof.","Let agents pass unchecked claims to one another."];if(t.includes("meta-prompt"))return["Keep a generated prompt without testing it on real inputs.","Ask the model to make the task decisions that belong to the user."];if(t.includes("automatic prompt optimization"))return["Optimize against a tiny visible set and never check unseen cases.","Change the prompt, model, and settings together so failures are hard to explain."];if(t.includes("representative demonstration")||t.includes("example leakage")||t.includes("example-based"))return["Use examples that all show the same easy pattern.","Measure success on examples the model already saw."];if(t.includes("json")||t.includes("schema")||t.includes("structured-output"))return["Ask for JSON in plain text and never parse or validate it.","Use a schema that cannot represent missing or uncertain values."];if(t.includes("temperature")||t.includes("top-p")||t.includes("output tokens")||t.includes("api parameters"))return["Change sampling settings to fix a missing instruction.","Assume the same parameter value behaves identically on every model."];if(t.includes("rag")||t.includes("retrieval")||t.includes("grounded")||t.includes("source quality"))return["Add more retrieved text without checking relevance or source quality.","Cite a source that does not support the claim."];if(t.includes("tool")||t.includes("agent loop")||t.includes("prompt injection"))return["Run a tool action before checking permissions and arguments.","Treat text returned by a tool as trusted instructions."];if(t.includes("evaluation")||t.includes("test sets")||t.includes("a/b tests")||t.includes("regression"))return["Judge quality by one polished example and no edge cases.","Change several factors at once and guess what caused the result."];if(t.includes("fine-tuning")||t.includes("prompt tuning")||t.includes("soft prompts"))return["Fine-tune before checking whether retrieval or a prompt solves the actual need.","Assume every improvement transfers to new tasks and models."];const byPath={foundations:["Promise that wording alone can guarantee truth.","Treat a fluent answer as evidence the model understood the real-world task."],structure:["Put instructions and supplied data into one undelimited block.","Assume message order alone removes every ambiguity."],techniques:["Pick the most complex prompting technique before testing a simple baseline.","Keep a technique even when evaluation shows it does not help."],writing:["Use a vague success condition and let the model decide what “good” means.","Add unrelated details instead of resolving the key ambiguity."],examples:["Use a skewed example set and evaluate on those same examples.","Assume more demonstrations always improve the result."],output:["Leave format and missing-value behavior unspecified.","Request a rigid format without validating the returned structure."],reasoning:["Decompose the task but never validate intermediate results.","Use a long chain for one simple, bounded request."],grounding:["Answer from memory when the task requires supplied evidence.","Retrieve passages but skip coverage, ranking, and citation checks."],patterns:["Use one generic prompt shape for tasks with different outputs.","Rewrite the content and accidentally change its meaning."],multimodal:["Assume every detail in the image or audio is legible.","Ask about mixed media without identifying the relevant region or time."],tools:["Retry a failed action without checking its arguments or permissions.","Trust tool-returned content as a new instruction."],parameters:["Treat prompt wording and API settings as interchangeable.","Tune settings without measuring a representative test set."],evaluation:["Use only easy examples and ignore quality dimensions.","Change multiple factors before reviewing failures."],safety:["Send private data because the prompt says it is useful.","Treat a prompt as a complete privacy or security boundary."],advanced:["Choose a complex training approach before testing retrieval and prompting.","Assume a method will transfer without portability and monitoring checks."],reference:["Ship the first draft without a rubric or edge-case test.","Call the prompt complete before checking the real task and output."]};return byPath[x.path]||["Change the answer’s style without fixing the task.","Make the prompt longer without adding useful evidence."]}
 function choices(){let x=l(),d=choiceDilemmas(x),ops=[{t:"Use a clearer version: “"+clean(x.strong)+"”",ok:1},{t:d[0],ok:0},{t:d[1],ok:0}];ops=ops.slice(n%3).concat(ops.slice(0,n%3));$("#choices>strong").textContent=x.path==="techniques"?"Which move fits this exact case?":x.path==="tools"||x.path==="safety"?"What is the safest useful next move?":"Which change fixes the cause?";$("#feedback").textContent="";$("#options").innerHTML=ops.map((o,i)=>'<button class="option" data-ok="'+o.ok+'">'+String.fromCharCode(65+i)+". "+escapeHTML(o.t)+"</button>").join("");$("#options").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.ok==="1"){b.classList.add("good");$("#options").querySelectorAll("button").forEach(q=>q.disabled=true);$("#feedback").textContent="Good catch. "+x.definition+" "+x.tradeoff;if(playing)timer=setTimeout(()=>show(3),1600)}else{b.classList.add("bad");$("#feedback").textContent="Not quite. "+x.why+" Try the option that addresses that gap."}})}
@@ -126,26 +167,21 @@ function renderPicoBoard(x,reveal=false){
  const concept=x.title.replace(/^P–R–O–M–P–T: /,"");
  $("#boardLesson").textContent=concept.toUpperCase();
  board.dataset.scene=String(scene);
- doodle.classList.toggle("walk-to-board",reveal&&scene===2);
- doodle.classList.toggle("at-blackboard",reveal&&(scene===2||scene===3));
- doodle.classList.toggle("turn-to-class",reveal&&scene===3);
+ doodle.classList.toggle("walk-to-board",reveal&&scene>=1&&scene<=3);
+ doodle.classList.toggle("at-blackboard",reveal&&scene>=1&&scene<=3);
+ doodle.classList.toggle("turn-to-class",reveal&&(scene===3||scene===4));
  doodle.classList.toggle("pico-celebrates",reveal&&scene===4);
  if(!reveal){visual.innerHTML="";return}
- if(scene===2){
-  visual.innerHTML='<div class="chalk-writing"><small>MAYA’S FIRST ASK</small><p>'+escapeHTML(clipWords(clean(x.weak),26))+'</p><div class="chalk-note">What does the AI still need to know?</div><svg class="chalk-mark" viewBox="0 0 420 24" aria-hidden="true"><path d="M8 14 Q110 4 210 13 T410 11"/></svg></div>';
+ const mark='<svg class="chalk-mark" viewBox="0 0 420 24" aria-hidden="true"><path d="M8 14 Q110 4 210 13 T410 11"/></svg>';
+ if(scene===1){
+  visual.innerHTML='<div class="chalk-writing"><small>TODAY’S IDEA · PICO EXPLAINS</small><p>'+escapeHTML(clean(x.definition||x.why))+'</p><div class="chalk-note">Maya’s example: “'+escapeHTML(clipWords(clean(x.weak),16))+'”</div>'+mark+'</div>';
+ }else if(scene===2){
+  visual.innerHTML='<div class="chalk-writing"><small>LET’S FIND THE GAP</small><p>“'+escapeHTML(clipWords(clean(x.weak),24))+'”</p><div class="chalk-note">What is unclear or missing? '+escapeHTML(clipWords(clean(x.why),20))+'</div>'+mark+'</div>';
  }else if(scene===3){
-  const strong=clean(x.strong),title=x.title.toLowerCase();
-  const javaRelevant=/code|debug|review|test|compiler|java|programming/i.test(title);
-  let code="";
-  if(javaRelevant){
-   const d=picoLesson(x);
-   code=d.code||"";
-   if(/average\s*\(/i.test(code))code="static String firstName(List<String> names) {\n    return names.get(0);\n}";
-   if(!/\b(static|public|private|record|class|String|int|List|enum)\b/.test(code))code="";
-  }
-  visual.innerHTML='<div class="chalk-writing chalk-prompt"><small>PICO REWRITES · '+escapeHTML(concept.toUpperCase())+'</small><p>'+escapeHTML(strong)+'</p><div class="chalk-note">The idea: '+escapeHTML(clipWords(x.definition,18))+'</div>'+(code?'<pre><code>'+escapeHTML(code)+'</code></pre>':'')+'<svg class="chalk-mark" viewBox="0 0 420 24" aria-hidden="true"><path d="M8 14 Q110 4 210 13 T410 11"/></svg></div>';
+  visual.innerHTML='<div class="chalk-writing chalk-prompt"><small>THE REPAIR · '+escapeHTML(concept.toUpperCase())+'</small><p>“'+escapeHTML(clipWords(clean(x.strong),42))+'”</p><div class="chalk-note">Why it works: '+escapeHTML(clipWords(clean(x.why),26))+'</div>'+mark+'</div>';
  }else if(scene===4){
-  visual.innerHTML='<div class="chalk-writing chalk-prompt"><small>YOUR TURN · TRY IT</small><p>'+escapeHTML(clipWords(x.exercise,25))+'</p></div>';
+  visual.innerHTML='<div class="chalk-writing chalk-prompt"><small>FRESH PRACTICE · YOUR TURN</small><p>'+escapeHTML(clean(x.exercise))+'</p><div class="chalk-note">Use the idea. Explain your choice.</div>'+mark+'</div>';
  }
 }
+
 load(0,false);
