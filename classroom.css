@@ -1,5 +1,5 @@
 /* Classroom scene: a real framed blackboard that stays empty until Pico starts teaching. */
-.stage .lesson-board{position:absolute;left:2.5%;top:4%;width:56%;height:54%;z-index:1;margin:0;padding:0;overflow:visible}
+.stage .lesson-board{position:absolute;right:2.5%;top:4%;width:44%;height:42%;z-index:1;margin:0;padding:0;overflow:visible}
 .chalk-frame{position:relative;height:100%;padding:10px 13px 18px;border:8px solid #9a6745;border-radius:8px;background:#23443a;color:#fff4d6;box-shadow:0 5px 0 #744a32,inset 0 0 0 2px #62816b,inset 0 0 22px #152e28}
 .chalk-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#e9dcae;font:9px var(--mono);letter-spacing:.1em}
 .chalk-heading small{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c1d1b7;font:8px var(--mono)}
@@ -15,14 +15,14 @@
 .chalk-caption{margin:7px 0 0;color:#c9d8bf;font:8px/1.3 var(--mono)}
 @keyframes chalk-draw{to{stroke-dashoffset:0}}
 .stage .doodle{z-index:2}
-.doodle.walk-to-board .pico{animation:pico-teacher-walk .7s ease-in-out both}
-@keyframes pico-teacher-walk{0%{transform:translate(0,0)}35%{transform:translate(-10px,-7px)}70%{transform:translate(-42px,2px)}100%{transform:translate(-105px,0)}}
+.doodle .pico{transform:translateX(-48px)}\n.doodle.walk-to-board .pico{animation:pico-teacher-walk .7s ease-in-out both}
+@keyframes pico-teacher-walk{0%{transform:translate(-48px,0)}35%{transform:translate(-32px,-7px)}70%{transform:translate(-12px,2px)}100%{transform:translate(0,0)}}
 .doodle.walk-to-board .pico-leg{animation:pico-step .22s ease-in-out 3 alternate;transform-box:fill-box;transform-origin:top center}
 @keyframes pico-step{to{transform:rotate(12deg) translateY(-2px)}}
 .pico-teaching-arm{transform-box:view-box;transform-origin:505px 232px;transition:transform .35s ease}
-.doodle.at-blackboard .pico-teaching-arm{transform:rotate(-145deg)}
+.doodle.at-blackboard .pico-teaching-arm{transform:rotate(-35deg)}
 .doodle.ai-talking .pico-teaching-arm{animation:pico-chalk-write .22s ease-in-out infinite alternate}
-@keyframes pico-chalk-write{from{transform:rotate(-141deg) translate(-1px,0)}to{transform:rotate(-149deg) translate(2px,-2px)}}
+@keyframes pico-chalk-write{from{transform:rotate(-31deg) translate(-1px,0)}to{transform:rotate(-39deg) translate(2px,-2px)}}
 .doodle.ai-talking .pico-right-arm{animation:none}
 .doodle.turn-to-class .pico-teaching-arm{transform:rotate(-72deg);animation:none}
 .doodle.turn-to-class .pico-brows{transform:translateY(-3px)}\n.doodle.turn-to-class .pico-mouth{d:path("M431 166q22 13 45 0")}\n.doodle.ai-talking .pico-left-arm{animation:pico-teacher-gesture .52s ease-in-out infinite alternate;transform-origin:402px 232px}\n@keyframes pico-teacher-gesture{to{transform:rotate(-12deg)}}
@@ -30,7 +30,7 @@
 .doodle.pico-celebrates .pico-left-arm{animation:pico-cheer .35s ease-in-out infinite alternate;transform-origin:402px 232px}
 @keyframes pico-cheer{to{transform:rotate(-16deg)}}
 @media(max-width:640px){
- .stage .lesson-board{left:2%;top:3%;width:58%;height:48%}
+ .stage .lesson-board{right:2%;top:3%;width:45%;height:41%}
  .chalk-frame{border-width:6px;padding:7px 8px 14px}
  .chalk-heading{font-size:7px}.chalk-heading small{font-size:6px}
  .chalk-writing{margin-top:5px}
@@ -41,7 +41,7 @@
  .chalk-caption{font-size:6px}
 }
 @media(max-width:390px){
- .stage .lesson-board{width:61%;height:46%}
+ .stage .lesson-board{width:47%;height:40%}
  .chalk-frame{padding:6px 6px 12px}
  .chalk-writing pre{font-size:7px}
 }
