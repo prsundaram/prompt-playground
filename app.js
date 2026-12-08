@@ -66,7 +66,7 @@ function picoLesson(x){
 }
 function picoJavaSay(x,d){
  const c=d.code||"",t=x.title.toLowerCase();
- if(/average|count\)/i.test(c))return "This Java method divides by count. If count is zero, Java throws an ArithmeticException. Pico can suggest a test, but a real test must check the fix.";
+ if(/discount/i.test(c))return "This Java method subtracts a discount. If price is 100 and percent is 20, the result is 80. Pico can explain the line, but a test runner must verify it.";\n if(/average|count\)/i.test(c))return "This Java method divides by count. If count is zero, Java throws an ArithmeticException. Pico can suggest a test, but a real test must check the fix.";
  if(/trim\(\)/i.test(c))return "This Java line calls trim on a name. If name is null, the program can crash. A code review can spot the risk; a test can check the fix.";
  if(/xs\.get\(0\)/i.test(c))return "This Java line asks for the first list item. If the list is empty, there is no first item and Java throws an exception. Ask for an empty-list test.";
  if(t.includes("output")||t.includes("json")||t.includes("schema"))return "For this Java task, Pico can return named fields such as bug, reason, and fix. The app should parse the JSON and check each field before using it.";
@@ -85,18 +85,17 @@ function renderPicoBoard(x){
  board.hidden=scene===0;
  $("#boardLesson").textContent=x.title.replace(/^P–R–O–M–P–T: /,"").toUpperCase();
  board.dataset.scene=String(scene);
+ let code=d.code||"",isJava=/\b(static|public|private|record|class|String|int|List|enum)\b/.test(code);
+ if(!isJava)code="static int average(int total, int count) {\\n    return total / count;\\n}";
+ const clue=picoJavaSay(x,d);
  if(scene===1){
-   const nodes=d.steps.map((step,i)=>{const x0=18+i*132,tx=x0+54,dy=(i*.34).toFixed(2)+"s";return '<g class="ink-node" style="--d:'+dy+'"><path class="ink-outline" pathLength="100" d="M'+x0+' 35 Q'+(x0+3)+' 25 '+(x0+15)+' 27 L'+(x0+95)+' 25 Q'+(x0+111)+' 28 '+(x0+109)+' 40 L'+(x0+111)+' 84 Q'+(x0+107)+' 94 '+(x0+94)+' 92 L'+(x0+13)+' 94 Q'+(x0+1)+' 91 '+x0+' 80Z"/><text class="ink-title" x="'+tx+'" y="56" text-anchor="middle">'+escapeHTML(step[0])+'</text><text class="ink-caption" x="'+tx+'" y="76" text-anchor="middle">'+escapeHTML(clipWords(step[1],5))+'</text></g>'}).join("");
-   const arrows=d.steps.slice(0,-1).map((_,i)=>{const xx=127+i*132,dy=(.3+i*.34).toFixed(2)+"s";return '<path class="ink-link" style="--d:'+dy+'" d="M'+xx+' 61 C'+(xx+9)+' 48 '+(xx+14)+' 73 '+(xx+25)+' 60m-7-5 7 5-7 5"/>'}).join("");
-   visual.innerHTML='<svg class="ink-diagram" viewBox="0 0 412 120" role="img" aria-label="'+escapeHTML(d.steps.map(s=>s[0]).join(" to "))+'">'+arrows+nodes+'</svg><p class="ink-voice-caption">'+escapeHTML(clipWords(d.say,22))+'</p>';
+   visual.innerHTML='<div class="ink-writing"><small>PICO WRITES THE JAVA CASE</small><pre><code>'+escapeHTML(code)+'</code></pre><span class="pico-marker" aria-hidden="true">✎</span></div>';
  }else if(scene===2){
-   let code=d.code||"",isJava=/\b(static|public|private|record|class|String|int|List|enum)\b/.test(code);
-   if(!isJava)code="static int average(int total, int count) {\\n    return total / count;\\n}";
-   visual.innerHTML='<div class="ink-java"><small>JAVA CASE · WATCH THE CLUE</small><pre><code>'+escapeHTML(code)+'</code></pre><p>'+escapeHTML(clipWords(picoJavaSay(x,d),23))+'</p></div>';
+   visual.innerHTML='<div class="ink-writing ink-explains"><small>JAVA · LOOK AT THIS LINE</small><pre><code>'+escapeHTML(code)+'</code></pre><svg class="ink-circle" viewBox="0 0 420 118" aria-hidden="true"><path d="M36 77 Q150 57 305 72 Q380 78 388 93 Q375 108 212 103 Q75 107 36 92 Q25 84 36 77Z"/></svg><span class="ink-callout">'+escapeHTML(clipWords(clue,21))+'</span><span class="pico-marker" aria-hidden="true">✎</span></div>';
  }else if(scene===3){
-   visual.innerHTML='<div class="ink-prompt"><small>PICO’S JAVA PROMPT</small><p>'+escapeHTML(clipWords(d.prompt,27))+'</p><span class="ink-underline" aria-hidden="true"></span></div><p class="ink-voice-caption">A prompt can suggest a test. It cannot claim the test ran.</p>';
+   visual.innerHTML='<div class="ink-prompt ink-writing"><small>PICO SAYS · ASK FOR THIS</small><p>'+escapeHTML(clipWords(d.prompt,27))+'</p><svg class="ink-underline" viewBox="0 0 420 18" aria-hidden="true"><path d="M8 9 Q102 2 211 10 T410 8"/></svg><span class="pico-marker" aria-hidden="true">✎</span></div><p class="ink-voice-caption">Suggestion first. A real Java test checks it.</p>';
  }else if(scene===4){
-   visual.innerHTML='<div class="ink-takeaway"><small>YOUR TURN ✍</small><p>'+escapeHTML(clipWords(x.exercise,21))+'</p><span class="ink-check" aria-hidden="true">✓</span></div>';
+   visual.innerHTML='<div class="ink-takeaway ink-writing"><small>YOUR TURN · TRY A JAVA CASE</small><p>'+escapeHTML(clipWords(x.exercise,21))+'</p><span class="ink-check" aria-hidden="true">✓</span></div>';
  }else visual.innerHTML="";
 }
 load(0,false);
