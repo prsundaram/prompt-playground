@@ -35,7 +35,7 @@ function narration(){
   "I can help. First, what would a useful answer need to include for your task?",
   "Key idea: "+clipWords(picoPlain(x),24)+" Now apply that to Maya’s exact ask—what clue is still missing?",
   "Look at the options. Pick the fix that solves the gap Pico just pointed out in Maya’s exact request.",
-  "Yes, same task—clearer instructions. "+clipWords(x.why,18)+" One thing to watch: "+clipWords(x.tradeoff,12),
+  "Exactly. You kept the same goal and added a useful clue. Remember: "+clipWords(picoLesson(x).tip,16),
   "Nice. Use the same idea: "+concept+". Try your own wording, then check whether it fixes the missing clue."
  ];
  return human[scene]+"|||"+ai[scene];
