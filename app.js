@@ -42,11 +42,11 @@ function picoTip(x){
  return tip;
 }
 function narration(){
- const x=l(),concept=x.title.replace(/^P–R–O–M–P–T: /,""),weak=clipWords(clean(x.weak),25),strong=clipWords(clean(x.strong),26);
+ const x=l(),concept=x.title.replace(/^P–R–O–M–P–T: /,""),spokenConcept=/what prompt engineering is/i.test(x.title)?"prompt engineering":concept.toLowerCase(),weak=clipWords(clean(x.weak),25),strong=clipWords(clean(x.strong),26);
  const why=clipWords(clean(x.why),28),deep=clean(x.depth||x.why);
  const learner=[
-  `Pico, I tried this: “${weak}” I’m learning ${concept.toLowerCase()}. Can you help me understand why this prompt needs work?`,
-  `Okay, but what does ${concept.toLowerCase()} mean in everyday words?`,
+  `Pico, I tried this: “${weak}” I’m learning about ${spokenConcept}. Can you help me understand why this prompt needs work?`,
+  `Okay, but what does ${spokenConcept} mean in everyday words?`,
   `I think I see it. Looking at my first prompt, which change would actually fix the problem?`,
   `I would use this: “${strong}” Did I improve it for the right reason?`,
   `Let me try the idea on my own. Can you check whether I really understood it?`
@@ -55,7 +55,7 @@ function narration(){
   `Absolutely, Maya. We’ll use your own example. By the end, you’ll be able to spot ${concept.toLowerCase()} yourself.`,
   `In simple words: ${picoPlain(x)} Here, the important clue is this: ${why}`,
   `Let’s test your understanding. The weak prompt is on the board. Choose the change that fixes this exact issue, then tell me why.`,
-  `Yes, that is a better fit. Here is the deeper idea: ${deep} Notice how the improved prompt keeps Maya’s goal, but makes the missing clue clear.`,
+  `Yes, that is a better fit. Here is the deeper idea: ${deep} As we move on, keep this question in mind: what changed, and why does it matter?`,
   `Your challenge is: ${clean(x.exercise)} Try it in your own words. Then check: does it use ${concept.toLowerCase()} and solve the task without guessing?`
  ];
  return learner[scene]+"|||"+teacher[scene];
@@ -72,7 +72,7 @@ function show(i){
   "Maya brings a real prompt problem. Pico will teach the idea behind it, not just hand over a rewrite.",
   "Pico’s plain-language explanation: "+picoPlain(x),
   "Choose the fix that addresses the cause in Maya’s example. Then explain your choice.",
-  clean(x.depth||x.why)+"\n\nWhy this rewrite helps: "+clean(x.why)+"\n\nWatch for the trade-off: "+clean(x.tradeoff||""),
+  clean(x.depth||x.why)+"\n\nConcept takeaway: "+clean(x.definition||x.why)+"\n\nTrade-off to remember: "+clean(x.tradeoff||""),
   "Try the concept on a new task. A useful answer should meet the goal, respect the limits, and make uncertainty clear."
  ][scene];
  $("#example").textContent=scene===1?"Maya’s first prompt: “"+clean(x.weak)+"”":scene===3?"Maya’s improved prompt: “"+clean(x.strong)+"”":scene===0?"Mini mission · "+pName(x.path):"";
@@ -176,9 +176,9 @@ function renderPicoBoard(x,reveal=false){
  if(scene===1){
   visual.innerHTML='<div class="chalk-writing"><small>TODAY’S IDEA · PICO EXPLAINS</small><p>'+escapeHTML(clean(x.definition||x.why))+'</p><div class="chalk-note">Maya’s example: “'+escapeHTML(clipWords(clean(x.weak),16))+'”</div>'+mark+'</div>';
  }else if(scene===2){
-  visual.innerHTML='<div class="chalk-writing"><small>LET’S FIND THE GAP</small><p>“'+escapeHTML(clipWords(clean(x.weak),24))+'”</p><div class="chalk-note">What is unclear or missing? '+escapeHTML(clipWords(clean(x.why),20))+'</div>'+mark+'</div>';
+  visual.innerHTML='<div class="chalk-writing"><small>LET’S FIND THE GAP</small><p>“'+escapeHTML(clipWords(clean(x.weak),24))+'”</p><div class="chalk-note">Concept clue: '+escapeHTML(clipWords(clean(x.definition||x.why),20))+'</div>'+mark+'</div>';
  }else if(scene===3){
-  visual.innerHTML='<div class="chalk-writing chalk-prompt"><small>THE REPAIR · '+escapeHTML(concept.toUpperCase())+'</small><p>“'+escapeHTML(clipWords(clean(x.strong),42))+'”</p><div class="chalk-note">Why it works: '+escapeHTML(clipWords(clean(x.why),26))+'</div>'+mark+'</div>';
+  visual.innerHTML='<div class="chalk-writing chalk-prompt"><small>THE REPAIR · '+escapeHTML(concept.toUpperCase())+'</small><p>“'+escapeHTML(clipWords(clean(x.strong),42))+'”</p><div class="chalk-note">Core idea: '+escapeHTML(clipWords(clean(x.definition||x.why),26))+'</div>'+mark+'</div>';
  }else if(scene===4){
   visual.innerHTML='<div class="chalk-writing chalk-prompt"><small>FRESH PRACTICE · YOUR TURN</small><p>'+escapeHTML(clean(x.exercise))+'</p><div class="chalk-note">Use the idea. Explain your choice.</div>'+mark+'</div>';
  }
