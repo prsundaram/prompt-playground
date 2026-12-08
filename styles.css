@@ -83,3 +83,13 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px max(20px
 .java-prompt small{font:500 .67rem var(--mono);color:#a34f2d}
 .java-prompt p{font-size:.9rem;line-height:1.55;margin:6px 0 0;color:#44362d}
 @media(max-width:620px){.pico-board{padding:15px;margin:14px 0;border-radius:18px}.board-top{align-items:flex-start;flex-direction:column}.board-tabs{width:100%}.board-tabs button{flex:1;padding:9px 6px}.board-say{font-size:.92rem}.sketch-step{flex-basis:100px;min-height:76px}.java-code{font-size:.75rem}}
+
+@keyframes pico-sketch-in{from{opacity:0;transform:translateY(10px) rotate(-2deg) scale(.96)}to{opacity:1;transform:translateY(0) rotate(-.7deg) scale(1)}}
+@keyframes pico-arrow-draw{from{opacity:0;transform:scaleX(.15)}to{opacity:1;transform:scaleX(1)}}
+.sketch-step{animation:pico-sketch-in .38s cubic-bezier(.2,.8,.25,1) both}
+.sketch-step:nth-of-type(2){animation-delay:.12s}
+.sketch-step:nth-of-type(3){animation-delay:.24s}
+.sketch-arrow{transform-origin:left center;animation:pico-arrow-draw .3s ease-out both}
+.sketch-arrow:nth-of-type(2){animation-delay:.1s}
+.sketch-arrow:nth-of-type(4){animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){.sketch-step,.sketch-arrow{animation:none;transition:none}}
