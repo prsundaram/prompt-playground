@@ -139,3 +139,14 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px max(20px
  .stage .pico-overlay{width:57%;max-height:49%;top:4%;padding:7px}
  .stage .pico-overlay .board-say{-webkit-line-clamp:2}
 }
+
+.stage .pico-overlay .sketch-arrow{width:28px;height:18px;flex:0 0 28px;overflow:visible;transform-origin:left center}
+.stage .pico-overlay .sketch-arrow path{fill:none;stroke:#ca7950;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56;stroke-dashoffset:56;animation:pico-ink-stroke .62s ease forwards}
+@keyframes pico-ink-stroke{to{stroke-dashoffset:0}}
+@media(max-width:390px){
+ .stage .pico-overlay .board-top h4{display:none}
+ .stage .pico-overlay .board-top .eyebrow{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .stage .pico-overlay .board-say{display:none}
+ .stage .pico-overlay .sketch-arrow{width:17px;flex-basis:17px}
+}
+@media(prefers-reduced-motion:reduce){.stage .pico-overlay .sketch-arrow path{animation:none;stroke-dashoffset:0}}
