@@ -1,26 +1,28 @@
 # Prompt Playground
 
-An interactive, beginner-friendly prompt engineering course built as a fast, responsive static site.
+A complete, responsive prompt engineering learning platform built from Prasanna Sundaram's interactive textbook. It preserves the full 90-lesson curriculum and interactive learning tools while giving the platform its own name and warm ivory-orange visual identity.
+
+## Published course
+
+https://prsundaram.github.io/prompt-playground/
 
 ## Run locally
 
-Open `index.html` in a browser. There are no build tools or dependencies.
+Open `index.html` in a browser, or serve this directory with any static file server. There are no build dependencies.
 
-## Learning path
+## What's included
 
-- Get curious: what AI can do and how to ask clearly
-- Build with P-R-O-M-P-T: Purpose, Role, Output, Markers, Parameters, Tone
-- Fix and refine: diagnose weak outputs and make focused changes
-- Test and trust: evaluate examples, edge cases, and reliability
-- Make a workflow: create reusable, human-reviewed prompt workflows
+- 17 learning paths and 90 authored lessons, from first principles to production practice
+- P-R-O-M-P-T prompt builder with live preview
+- Search, path filters, formative quiz, local progress, and glossary
+- Interactive flowcharts and topic diagrams with readable text equivalents
+- Guided examples, practice, safety and evaluation material, and a capstone
+- Responsive layouts, keyboard focus, and reduced-motion support
 
-## Interactions in this first release
+## Publish
 
-- Animated human-and-AI illustration and prompt improvement loop
-- P-R-O-M-P-T prompt builder with live preview and sample response
-- Three guided mini challenges with hints and feedback
-- Responsive layouts, keyboard focus states, semantic labels, and reduced-motion support
+GitHub Pages is configured to deploy from the `main` branch root. Push the updated files to `main` and Pages will publish them.
 
-## Publish with GitHub Pages
+## Content source
 
-In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**. Select the `main` branch and `/(root)`, then save. GitHub Pages will publish the site from the root of the main branch.
+This platform carries forward the author's interactive textbook. The separate original site remains at https://prsundaram.github.io/prompt-engineering/.
