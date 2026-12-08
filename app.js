@@ -6,7 +6,7 @@ const clean=s=>String(s||"").replace(/^["“]|["”]$/g,"");
 function stop(){clearTimeout(timer);timer=null;if("speechSynthesis"in window)window.speechSynthesis.cancel();$("#doodle").classList.remove("human-talking","ai-talking");$("#dialogue").classList.remove("maya-current","pico-current");playing=false;$("#play").textContent="▶";$("#status").textContent="Paused"}
 function speak(text){if(!playing)return;if(!voiceOn||!("speechSynthesis"in window)){advanceLater();return}speechSynthesis.cancel();const turns=text.split("|||");let i=0;const voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const named=pattern=>voices.find(v=>pattern.test(v.name));const maya=named(/samantha|karen|victoria|ava|zira|aria|jenny|tessa|serena|moira|female/i)||voices.find(v=>/^en-IN/i.test(v.lang))||voices[0];const pico=named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i)&&named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i)!==maya?named(/daniel|david|mark|guy|fred|lee|tom|aaron|alex|oliver|male/i):voices.find(v=>v!==maya);const say=()=>{if(!playing)return;if(i>=turns.length){$("#doodle").classList.remove("human-talking","ai-talking");$("#dialogue").classList.remove("maya-current","pico-current");advanceLater();return}const human=i===0;i++;$("#doodle").classList.toggle("human-talking",human);$("#doodle").classList.toggle("ai-talking",!human);$("#dialogue").classList.toggle("maya-current",human);$("#dialogue").classList.toggle("pico-current",!human);const u=new SpeechSynthesisUtterance(turns[i-1]);u.voice=human?maya:(pico||maya);u.pitch=human?1.12:.94;u.rate=human?1.02:.98;u.volume=1;u.onend=say;u.onerror=say;speechSynthesis.speak(u)};say()}
 function clipWords(text,max=14){const w=String(text||"").trim().split(/\\s+/);return w.length>max?w.slice(0,max).join(" ")+"…":w.join(" ")}
-function narration(){let x=l(),w=clean(x.weak),s=clean(x.strong);const openers=["Pico, quick! I need this: "+w,"Case file: "+w,"I made one tiny ask: "+w];const human=[openers[n%openers.length],"Wait, I thought I was clear. What did I leave open?","You’re the coach. Which fix would you pick?","Aha! So "+clipWords(x.depth,12),"My turn: "+clipWords(x.exercise,18)];const ai=["I can help. First, what should a useful answer do?","Think of it this way: "+clipWords(picoLesson(x).say,24),"Choose the move that fixes this exact problem.","Here’s the simple idea: "+clipWords(picoLesson(x).say,24)+" Watch out: "+clipWords(x.tradeoff,8),"Try it. "+clipWords(x.exercise,18)];return human[scene]+"|||"+ai[scene]}
+function narration(){let x=l(),w=clean(x.weak),d=picoLesson(x);const openers=["Pico, quick! I need this: "+w,"Case file: "+w,"I made one tiny ask: "+w];const human=[openers[n%openers.length],"Wait, I thought I was clear. What did I leave open?","Pico, can you show me that with Java?","How would we ask the AI to help with this Java code?","My turn: "+clipWords(x.exercise,18)];const ai=["I can help. First, what should a useful answer do?","Think of it this way: "+clipWords(d.say,24),"Here’s the Java connection: "+clipWords(picoJavaSay(x,d),24),"I’d ask: "+clipWords(d.prompt,24)+" Then check it with a real Java test.","Try it. "+clipWords(x.exercise,18)];return human[scene]+"|||"+ai[scene]}
 function advanceLater(){if(!playing)return;if(scene===2){$("#status").textContent="Pick an answer to continue";$("#play").textContent="Ⅱ";return}timer=setTimeout(()=>scene<4?show(scene+1):stop(),1300)}
 function show(i){scene=Math.max(0,Math.min(4,i));let x=l();$("#stageName").textContent=scenes[scene]+" · "+(scene+1)+"/5";$("#kicker").textContent=scenes[scene];$("#title").textContent=scene===0?x.title.replace(/^P–R–O–M–P–T: /,""):["","What did the AI have to guess?","You’re the prompt coach now!","One small change. A better aim.","Make it yours."][scene];$("#text").textContent=[x.why,"Pico’s simple version: "+picoLesson(x).say,"Pick the response that fixes the cause.",picoLesson(x).say+" "+x.tradeoff,"Try the challenge; any thoughtful first draft counts."][scene];$("#example").textContent=scene===1?"“"+clean(x.weak)+"”":scene===3?"A clearer try: “"+clean(x.strong)+"”":scene===0?"Mini mission · "+pName(x.path):"";$("#human").textContent=["I need help!","“"+clean(x.weak).slice(0,36)+"…”","Which fix?","Ohhh!","My turn ✍️"][scene];$("#robot").textContent=scene===1?"I had to guess 🤔":scene===3?"Now I know the goal ✨":"Let’s work it out";$("#doodle").className="doodle mood-"+["action","oops","think","aha","action"][scene];$("#choices").hidden=scene!==2;$("#practice").hidden=scene!==4;$("#status").textContent=playing?"Playing · "+(scene+1)+" of 5":"Scene "+(scene+1)+" of 5";[...$("#ticks").children].forEach((e,j)=>e.className=j<scene?"done":j===scene?"active":"");if($("#picoBoard"))renderPicoBoard(x);if(scene===2)choices();if(scene===4){$("#exerciseLabel").textContent="Your turn · "+x.exercise;$("#answer").value="";$("#practiceFeedback").textContent=""}let said=narration();$("#human").textContent=said.split("|||")[0];$("#robot").textContent=said.split("|||")[1];$("#caption").textContent=captionsOn?said.replace("|||"," · AI replies: "):"Captions are off";if(playing)speak(said)}
 function escapeHTML(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -64,16 +64,39 @@ function picoLesson(x){
  if(p==="tools") return {...base,say:"A tool is like asking a calculator to check your arithmetic. Pico should show what it asked, read what came back, and not pretend the tool succeeded.",steps:[["Ask tool","Run a permitted check"],["Read result","Use the real output"],["Report","Say what worked or failed"]]};
  return base;
 }
+function picoJavaSay(x,d){
+ const c=d.code||"",t=x.title.toLowerCase();
+ if(/average|count\)/i.test(c))return "This Java method divides by count. If count is zero, Java throws an ArithmeticException. Pico can suggest a test, but a real test must check the fix.";
+ if(/trim\(\)/i.test(c))return "This Java line calls trim on a name. If name is null, the program can crash. A code review can spot the risk; a test can check the fix.";
+ if(/xs\.get\(0\)/i.test(c))return "This Java line asks for the first list item. If the list is empty, there is no first item and Java throws an exception. Ask for an empty-list test.";
+ if(t.includes("output")||t.includes("json")||t.includes("schema"))return "For this Java task, Pico can return named fields such as bug, reason, and fix. The app should parse the JSON and check each field before using it.";
+ if(t.includes("marker")||t.includes("delimiter")||t.includes("injection"))return "We put the Java snippet inside clear markers so Pico knows what code to review. A comment inside the code stays data; the app must still enforce security.";
+ if(t.includes("parameter")||t.includes("constraint")||t.includes("scope"))return "For a Java fix, we can say keep the method signature and use Java 17. That narrows the change, but tests still need to verify it.";
+ if(t.includes("role"))return "Ask Pico to act like a careful Java reviewer and check edge cases. That gives it a useful checklist; it does not mean the code was run.";
+ if(t.includes("temperature")||t.includes("top-p")||t.includes("api parameter"))return "The Java task stays the same while settings change how answers are generated. A setting cannot add missing code or prove that a suggestion compiles.";
+ if(t.includes("test set")||t.includes("rubric")||t.includes("a/b tests"))return "Try the Java prompt on normal input, null input, and an empty list. One correct answer is not enough to know the prompt works reliably.";
+ if(t.includes("rag")||t.includes("retrieval")||t.includes("grounded"))return "Give Pico the Java API page it needs, then ask it to answer from that page. If the docs are silent, it should say so instead of inventing a method.";
+ if(t.includes("chain")||t.includes("agent")||t.includes("workflow"))return "Pico can suggest a Java fix, then a test tool can check it. Pass the actual test result to the next step; never pretend Pico ran the test.";
+ return "Here is a small Java case. Pico can explain the code and suggest what to test, but a compiler or test runner must verify the result.";
+}
 function renderPicoBoard(x){
- const d=picoLesson(x),board=$("#picoBoard");
- if(!board)return;
- $("#boardSay").textContent=d.say;
- $("#boardDiagram").innerHTML=d.steps.map((step,i)=>'<button class="sketch-step" data-sketch="'+i+'"><small>STEP '+(i+1)+'</small><strong>'+escapeHTML(step[0])+'</strong></button>'+(i<d.steps.length-1?'<svg class="sketch-arrow" viewBox="0 0 42 20" aria-hidden="true"><path d="M2 10 C12 2 23 18 35 9m-8-5 8 5-8 6"/></svg>':"")).join("");
- $("#boardNote").textContent="Tap a sketch to reveal Pico’s clue: "+d.steps[0][1];
- $("#javaCode").textContent=d.code;
- $("#javaPrompt").textContent=d.prompt;
- $("#boardLesson").textContent=x.title.replace(/^P–R–O–M–P–T: /,"");
- board.querySelectorAll("[data-board-view]").forEach(b=>b.onclick=()=>{const v=b.dataset.boardView;board.querySelectorAll("[data-board-view]").forEach(q=>q.setAttribute("aria-pressed",String(q===b)));$("#sketchView").hidden=v!=="draw";$("#javaView").hidden=v!=="java"});
- board.querySelectorAll("[data-sketch]").forEach(b=>b.onclick=()=>{const step=d.steps[Number(b.dataset.sketch)];$("#boardNote").textContent=step[1];board.querySelectorAll("[data-sketch]").forEach(q=>q.classList.toggle("selected",q===b))});
+ const d=picoLesson(x),board=$("#picoBoard"),visual=$("#boardVisual");
+ if(!board||!visual)return;
+ board.hidden=scene===0;
+ $("#boardLesson").textContent=x.title.replace(/^P–R–O–M–P–T: /,"").toUpperCase();
+ board.dataset.scene=String(scene);
+ if(scene===1){
+   const nodes=d.steps.map((step,i)=>{const x0=18+i*132,tx=x0+54,dy=(i*.34).toFixed(2)+"s";return '<g class="ink-node" style="--d:'+dy+'"><path class="ink-outline" pathLength="100" d="M'+x0+' 35 Q'+(x0+3)+' 25 '+(x0+15)+' 27 L'+(x0+95)+' 25 Q'+(x0+111)+' 28 '+(x0+109)+' 40 L'+(x0+111)+' 84 Q'+(x0+107)+' 94 '+(x0+94)+' 92 L'+(x0+13)+' 94 Q'+(x0+1)+' 91 '+x0+' 80Z"/><text class="ink-title" x="'+tx+'" y="56" text-anchor="middle">'+escapeHTML(step[0])+'</text><text class="ink-caption" x="'+tx+'" y="76" text-anchor="middle">'+escapeHTML(clipWords(step[1],5))+'</text></g>'}).join("");
+   const arrows=d.steps.slice(0,-1).map((_,i)=>{const xx=127+i*132,dy=(.3+i*.34).toFixed(2)+"s";return '<path class="ink-link" style="--d:'+dy+'" d="M'+xx+' 61 C'+(xx+9)+' 48 '+(xx+14)+' 73 '+(xx+25)+' 60m-7-5 7 5-7 5"/>'}).join("");
+   visual.innerHTML='<svg class="ink-diagram" viewBox="0 0 412 120" role="img" aria-label="'+escapeHTML(d.steps.map(s=>s[0]).join(" to "))+'">'+arrows+nodes+'</svg><p class="ink-voice-caption">'+escapeHTML(clipWords(d.say,22))+'</p>';
+ }else if(scene===2){
+   let code=d.code||"",isJava=/\b(static|public|private|record|class|String|int|List|enum)\b/.test(code);
+   if(!isJava)code="static int average(int total, int count) {\\n    return total / count;\\n}";
+   visual.innerHTML='<div class="ink-java"><small>JAVA CASE · WATCH THE CLUE</small><pre><code>'+escapeHTML(code)+'</code></pre><p>'+escapeHTML(clipWords(picoJavaSay(x,d),23))+'</p></div>';
+ }else if(scene===3){
+   visual.innerHTML='<div class="ink-prompt"><small>PICO’S JAVA PROMPT</small><p>'+escapeHTML(clipWords(d.prompt,27))+'</p><span class="ink-underline" aria-hidden="true"></span></div><p class="ink-voice-caption">A prompt can suggest a test. It cannot claim the test ran.</p>';
+ }else if(scene===4){
+   visual.innerHTML='<div class="ink-takeaway"><small>YOUR TURN ✍</small><p>'+escapeHTML(clipWords(x.exercise,21))+'</p><span class="ink-check" aria-hidden="true">✓</span></div>';
+ }else visual.innerHTML="";
 }
 load(0,false);
