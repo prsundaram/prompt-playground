@@ -68,7 +68,7 @@ function renderPicoBoard(x){
  const d=picoLesson(x),board=$("#picoBoard");
  if(!board)return;
  $("#boardSay").textContent=d.say;
- $("#boardDiagram").innerHTML=d.steps.map((step,i)=>'<button class="sketch-step" data-sketch="'+i+'"><small>STEP '+(i+1)+'</small><strong>'+escapeHTML(step[0])+'</strong></button>'+(i<d.steps.length-1?'<span class="sketch-arrow" aria-hidden="true">↝</span>':"")).join("");
+ $("#boardDiagram").innerHTML=d.steps.map((step,i)=>'<button class="sketch-step" data-sketch="'+i+'"><small>STEP '+(i+1)+'</small><strong>'+escapeHTML(step[0])+'</strong></button>'+(i<d.steps.length-1?'<svg class="sketch-arrow" viewBox="0 0 42 20" aria-hidden="true"><path d="M2 10 C12 2 23 18 35 9m-8-5 8 5-8 6"/></svg>':"")).join("");
  $("#boardNote").textContent="Tap a sketch to reveal Pico’s clue: "+d.steps[0][1];
  $("#javaCode").textContent=d.code;
  $("#javaPrompt").textContent=d.prompt;
