@@ -22,6 +22,12 @@ function picoPlain(x){
  if(/Java 17|API docs|JUnit|NullPointerException/i.test(say))return x.why;
  return say;
 }
+function picoTip(x){
+ const tip=picoLesson(x).tip||"Check whether the answer meets the task.";
+ const codeCase=/code|debug|review|test|compiler|java|programming/i.test(x.title);
+ if(!codeCase&&/Java|code|JUnit|compiler|method signature/i.test(tip))return "A clear prompt can guide an answer, but evidence and checks are still needed to know whether it is right.";
+ return tip;
+}
 function narration(){
  let x=l(),concept=x.title.replace(/^P–R–O–M–P–T: /,""),weak=clean(x.weak),strong=clean(x.strong);
  const human=[
@@ -35,7 +41,7 @@ function narration(){
   "I can help. First, what would a useful answer need to include for your task?",
   "Key idea: "+clipWords(picoPlain(x),24)+" Now apply that to Maya’s exact ask—what clue is still missing?",
   "Look at the options. Pick the fix that solves the gap Pico just pointed out in Maya’s exact request.",
-  "Exactly. You kept the same goal and added a useful clue. Remember: "+clipWords(picoLesson(x).tip,16),
+  "Exactly. You kept the same goal and added a useful clue. Remember: "+clipWords(picoTip(x),16),
   "Nice. Use the same idea: "+concept+". Try your own wording, then check whether it fixes the missing clue."
  ];
  return human[scene]+"|||"+ai[scene];
