@@ -90,7 +90,7 @@ function renderPicoBoard(x){
  if(!isJava)code="static int average(int total, int count) {\\n    return total / count;\\n}";
  const clue=picoJavaSay(x,d);
  if(scene===1){
-   visual.innerHTML='<div class="ink-writing"><small>PICO WRITES THE JAVA CASE</small><pre><code>'+escapeHTML(code)+'</code></pre><span class="pico-marker" aria-hidden="true">✎</span></div>';
+   visual.innerHTML='<div class="ink-writing"><small>PICO WRITES THE JAVA CASE</small><pre><code>'+escapeHTML(code)+'</code></pre><svg class="ink-write-line" viewBox="0 0 420 18" aria-hidden="true"><path d="M10 9 Q110 1 210 10 T410 8"/></svg><span class="pico-marker" aria-hidden="true">✎</span></div>';
  }else if(scene===2){
    visual.innerHTML='<div class="ink-writing ink-explains"><small>JAVA · LOOK AT THIS LINE</small><pre><code>'+escapeHTML(code)+'</code></pre><svg class="ink-circle" viewBox="0 0 420 118" aria-hidden="true"><path d="M36 77 Q150 57 305 72 Q380 78 388 93 Q375 108 212 103 Q75 107 36 92 Q25 84 36 77Z"/></svg><span class="ink-callout">'+escapeHTML(clipWords(clue,21))+'</span><span class="pico-marker" aria-hidden="true">✎</span></div>';
  }else if(scene===3){
