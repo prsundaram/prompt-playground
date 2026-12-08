@@ -191,3 +191,42 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px max(20px
  .ink-label small{max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media(prefers-reduced-motion:reduce){.ink-outline,.ink-title,.ink-caption,.ink-link,.ink-java,.ink-prompt,.ink-takeaway,.ink-underline,.ink-check{animation:none;stroke-dashoffset:0;opacity:1}}
+
+/* Character-led drawing beats: Pico writes the Java example and marks it while talking. */
+.stage .pico-overlay{right:2%;top:13%;width:37%;max-height:80%;overflow:visible;background:transparent}
+.ink-writing{position:relative;padding:7px 9px 10px;background:rgba(255,249,235,.83);border-left:3px solid #cf7041;border-radius:3px 9px 6px 5px;box-shadow:2px 3px 0 rgba(107,74,50,.14);transform:rotate(.4deg);animation:ink-paper-in .28s ease-out both}
+.ink-writing:after{content:"";position:absolute;inset:2px;border:1px solid rgba(190,111,67,.46);border-radius:5px 10px 7px 4px;pointer-events:none;transform:rotate(-.3deg)}
+.ink-writing>small{display:block;position:relative;z-index:1;font:500 .58rem var(--mono);letter-spacing:.06em;color:#a44e2c;margin-bottom:4px}
+.ink-writing pre{position:relative;z-index:1;margin:0;padding:7px 8px;background:rgba(255,255,255,.66);border-radius:5px;color:#312c2a;white-space:pre-wrap;overflow-wrap:anywhere;font:.68rem/1.4 var(--mono)}
+.ink-writing code{display:block;clip-path:inset(0 100% 0 0);animation:ink-type 1s steps(22,end) .15s forwards}
+@keyframes ink-type{to{clip-path:inset(0 0 0 0)}}
+@keyframes ink-paper-in{from{opacity:.2;transform:rotate(2deg) scale(.94)}to{opacity:1;transform:rotate(.4deg) scale(1)}}
+.pico-marker{position:absolute;z-index:3;right:5px;top:9px;color:#db7139;font-size:1.15rem;line-height:1;transform:rotate(-35deg);animation:marker-writing 1.05s ease-in-out .1s both;filter:drop-shadow(0 1px 1px #fff)}
+@keyframes marker-writing{0%{transform:translate(-8px,28px) rotate(-35deg)}45%{transform:translate(-32px,53px) rotate(-20deg)}100%{transform:translate(-3px,80px) rotate(-42deg)}}
+.ink-circle{position:absolute;z-index:2;left:0;top:26px;width:100%;height:91px;overflow:visible;pointer-events:none}
+.ink-circle path{fill:none;stroke:#df7440;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ink-circle-draw .8s ease-out .7s forwards;vector-effect:non-scaling-stroke}
+@keyframes ink-circle-draw{to{stroke-dashoffset:0}}
+.ink-callout{display:block;position:relative;z-index:1;margin:5px 2px 0;padding:4px 7px;color:#3e332d;font:600 .65rem/1.35 var(--sans);background:#ffe4bdc9;border-radius:9px 4px 8px 5px}
+.ink-prompt{position:relative;padding:8px 9px 5px;background:rgba(255,249,235,.8);border-radius:4px 10px 7px 5px;animation:ink-paper-in .28s ease-out both}
+.ink-prompt>small{display:block;font:500 .58rem var(--mono);letter-spacing:.06em;color:#a44e2c}
+.ink-prompt p{margin:5px 0 1px;color:#342d29;font-size:.72rem;line-height:1.4;clip-path:inset(0 100% 0 0);animation:ink-type 1.2s steps(30,end) .1s forwards}
+.ink-prompt svg{display:block;width:100%;height:12px;overflow:visible}
+.ink-underline path{fill:none;stroke:#de7640;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ink-circle-draw .65s ease-out 1s forwards}
+.ink-voice-caption{margin-top:3px;background:rgba(255,250,239,.82)}
+@media(max-width:620px){
+ .stage .pico-overlay{right:3%;top:5%;width:54%;max-height:48%}
+ .ink-writing{padding:6px 7px 8px}
+ .ink-writing>small,.ink-prompt>small{font-size:.49rem}
+ .ink-writing pre{font-size:.57rem;padding:6px}
+ .ink-circle{top:23px;height:75px}
+ .ink-callout{font-size:.58rem}
+ .ink-prompt p{font-size:.63rem}
+ .ink-voice-caption{font-size:.58rem}
+}
+@media(max-width:390px){
+ .stage .pico-overlay{top:4%;right:3%;width:57%;max-height:48%}
+ .ink-writing>small,.ink-prompt>small{font-size:.45rem}
+ .ink-writing pre{font-size:.52rem}
+ .ink-callout{font-size:.54rem}
+}
+@media(prefers-reduced-motion:reduce){.ink-writing,.ink-writing code,.pico-marker,.ink-circle path,.ink-prompt,.ink-prompt p,.ink-underline path{animation:none;clip-path:none;stroke-dashoffset:0;opacity:1}}
