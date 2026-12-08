@@ -256,3 +256,8 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px max(20px
  .ink-writing>small{font-size:.47rem}
  .ink-writing pre{font-size:.54rem}
 }
+
+.cast .pico-marker-in-hand{fill:#f0a14b;stroke:#755039;stroke-width:2.2}
+.cast .pico-marker-tip{fill:#613b2a;stroke:#613b2a;stroke-width:1}
+@keyframes pico-talk-gesture{to{transform:rotate(-20deg) translateY(-5px)}}
+.doodle.ai-talking .pico-marker-in-hand,.doodle.ai-talking .pico-marker-tip{filter:drop-shadow(0 0 3px #f7aa58)}
