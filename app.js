@@ -69,7 +69,7 @@ function renderPicoBoard(x){
  if(!board)return;
  $("#boardSay").textContent=d.say;
  $("#boardDiagram").innerHTML=d.steps.map((step,i)=>'<button class="sketch-step" data-sketch="'+i+'"><small>STEP '+(i+1)+'</small><strong>'+escapeHTML(step[0])+'</strong></button>'+(i<d.steps.length-1?'<span class="sketch-arrow" aria-hidden="true">↝</span>':"")).join("");
- $("#boardNote").textContent="Tap a sketch to hear the clue: "+d.steps[0][1];
+ $("#boardNote").textContent="Tap a sketch to reveal Pico’s clue: "+d.steps[0][1];
  $("#javaCode").textContent=d.code;
  $("#javaPrompt").textContent=d.prompt;
  $("#boardLesson").textContent=x.title.replace(/^P–R–O–M–P–T: /,"");
