@@ -93,3 +93,49 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px max(20px
 .sketch-arrow:nth-of-type(2){animation-delay:.1s}
 .sketch-arrow:nth-of-type(4){animation-delay:.2s}
 @media(prefers-reduced-motion:reduce){.sketch-step,.sketch-arrow{animation:none;transition:none}}
+
+/* Pico now draws directly inside the reel frame. Keep both faces visible. */
+.stage .doodle{width:67%;height:100%;position:absolute;left:-1%;bottom:0;z-index:1}
+.stage .cast{width:100%;height:100%;object-fit:contain}
+.stage .pico-overlay{position:absolute;right:2%;top:12%;width:37%;max-height:82%;overflow:auto;z-index:4;margin:0;padding:13px 14px;background:rgba(255,250,239,.92);backdrop-filter:blur(3px);border:2px solid #db9b68;border-radius:20px 16px 22px 14px;box-shadow:4px 5px 0 #d6a47c;transform:rotate(.65deg)}
+.stage .pico-overlay:before{inset:4px;border-radius:14px}
+.stage .pico-overlay .board-top{gap:8px;align-items:center}
+.stage .pico-overlay .board-top h4{font-size:1rem}
+.stage .pico-overlay .board-top .eyebrow{font-size:.58rem}
+.stage .pico-overlay .board-tabs{padding:3px;gap:3px}
+.stage .pico-overlay .board-tabs button{font-size:.69rem;padding:7px 8px;white-space:nowrap}
+.stage .pico-overlay .board-say{font-size:.78rem;line-height:1.38;margin:8px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.stage .pico-overlay .sketch-diagram{gap:4px;padding:6px 2px;align-items:center}
+.stage .pico-overlay .sketch-step{flex:1 0 76px;min-height:54px;padding:8px;border-width:1.5px}
+.stage .pico-overlay .sketch-step small{font-size:.53rem;margin-bottom:4px}
+.stage .pico-overlay .sketch-step strong{font-size:.76rem;line-height:1.15}
+.stage .pico-overlay .sketch-arrow{font-size:1.05rem}
+.stage .pico-overlay .board-note{font-size:.7rem;line-height:1.32;min-height:0;padding:6px 8px}
+.stage .pico-overlay .java-caption,.stage .pico-overlay .java-prompt small{font-size:.58rem}
+.stage .pico-overlay .java-code{font-size:.62rem;line-height:1.35;padding:9px;margin-bottom:6px}
+.stage .pico-overlay .java-prompt{padding:7px 9px}
+.stage .pico-overlay .java-prompt p{font-size:.68rem;line-height:1.35;margin-top:4px}
+@media(max-width:620px){
+ .stage .doodle{width:100%;height:60%;left:0;bottom:0}
+ .stage .pico-overlay{right:3%;top:5%;width:54%;max-height:47%;padding:9px;border-radius:15px 12px 16px 11px}
+ .stage .pico-overlay .board-top{align-items:flex-start;flex-direction:column;gap:5px}
+ .stage .pico-overlay .board-top h4{font-size:.88rem;margin-top:2px}
+ .stage .pico-overlay .board-top .eyebrow{font-size:.49rem}
+ .stage .pico-overlay .board-tabs{width:100%;padding:2px}
+ .stage .pico-overlay .board-tabs button{flex:1;padding:5px 4px;font-size:.6rem}
+ .stage .pico-overlay .board-say{font-size:.67rem;line-height:1.3;margin:5px 0;-webkit-line-clamp:3}
+ .stage .pico-overlay .sketch-diagram{gap:3px;padding:4px 1px}
+ .stage .pico-overlay .sketch-step{flex-basis:66px;min-height:44px;padding:6px}
+ .stage .pico-overlay .sketch-step small{font-size:.47rem;margin-bottom:3px}
+ .stage .pico-overlay .sketch-step strong{font-size:.66rem}
+ .stage .pico-overlay .sketch-arrow{font-size:.85rem}
+ .stage .pico-overlay .board-note{font-size:.59rem;padding:4px 6px}
+ .stage .pico-overlay .java-code{font-size:.53rem;padding:7px}
+ .stage .pico-overlay .java-prompt{padding:6px}
+ .stage .pico-overlay .java-prompt p{font-size:.6rem}
+}
+@media(max-width:390px){
+ .stage .doodle{height:57%}
+ .stage .pico-overlay{width:57%;max-height:49%;top:4%;padding:7px}
+ .stage .pico-overlay .board-say{-webkit-line-clamp:2}
+}
